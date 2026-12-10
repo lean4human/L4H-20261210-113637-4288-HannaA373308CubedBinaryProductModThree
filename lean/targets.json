@@ -24,6 +24,30 @@
           "value": "这一猜想断言，只有下标为 3 的倍数的系数才可能在模 3 意义下非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The series starts at degree zero with constant term one. The first n is zero and gives claims at degrees one and two.",
+        "correspondence": {
+          "conclusion": "The target states a conjunction of integer divisibility claims at degrees 3n+1 and 3n+2, using the same n in both expressions.",
+          "correspondence": "The normalized equation characterizes the product series. The fixed generating_equation and generating_unique give existence and uniqueness for the Lean formulation.",
+          "definitions": "OEIS NAME and FORMULA (1) define the formal product and its integer coefficients from degree zero. Lean reads them with PowerSeries.coeff.",
+          "hypotheses": "The formal product is coefficientwise finite, has constant term one, and satisfies FORMULA (2) after splitting off its first factor.",
+          "reviewer": "site-review-OvrX5kU5cwmxglIfzfSmJqtY5lTMgShZsAhSAxVQbRg",
+          "scope": "Both conjuncts together form the second conjecture. The preceding Thue–Morse congruence and following exact-zero characterization have separate targets.",
+          "source_statement": "OEIS A373308, COMMENTS third paragraph, conjectures that both a(3n+1) and a(3n+2) are divisible by three for all n ≥ 0."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its correspondence uses OEIS NAME, OFFSET and FORMULA (1)–(2). The proof submission references fixed TrureTuring declarations.",
+        "domains": "The coefficient ring is ℤ, the index types are ℕ, and X is the formal indeterminate in the power series ring over ℤ.",
+        "evidence": {
+          "audit_sha256": "05d21d9488450f38732b85f4eb32be70ddb03bff0760f98163f56dd5213ea843",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45d68d53dd29a2b92d0597bd5cef1fe138bb4e44bd9c6c58b33c01fea84a4ffd"
+        },
+        "nonvacuity": "The source product exists coefficientwise. In Lean the fixed generatingSeries satisfies both assumptions by generating_equation.",
+        "preparer": "site-publication-4ea8cf55af5d80c6a76e2ac83fe661287609bbf6",
+        "reviewer": "site-review-OvrX5kU5cwmxglIfzfSmJqtY5lTMgShZsAhSAxVQbRg",
+        "source_sha256": "52ed2972bff6ceefe08d4e906f335609c52195314d34266a3753ee3f33e3a864",
+        "target_digest": "ac4fbc3d0ec8abe17620da6b78ca85418fdaaf911544bc01de70d63f965a1ef7"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "4ea8cf55af5d80c6a76e2ac83fe661287609bbf6",
         "sha256": "52ed2972bff6ceefe08d4e906f335609c52195314d34266a3753ee3f33e3a864"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ac4fbc3d0ec8abe17620da6b78ca85418fdaaf911544bc01de70d63f965a1ef7"
     }
   }
