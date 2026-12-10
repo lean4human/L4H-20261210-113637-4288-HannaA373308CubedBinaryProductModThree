@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero every factor has constant term one, so the source product fixes the zeroth coefficient at one.",
+      "clause": "integer-formal-series",
+      "conclusion": "The two Lean divisibilities refer to the coefficients of the uniquely specified series from OEIS FORMULA (1).",
+      "definitions": "The source sum defines a(m) as the coefficient of degree m. PowerSeries ℤ and PowerSeries.coeff implement that domain and lookup.",
+      "dependencies": "The series and indexing come from OEIS NAME, OFFSET and FORMULA (1)–(2). The target uses Mathlib integer formal power series.",
+      "hypotheses": "The product is interpreted coefficientwise. At degree m, factors with 2^j > m contribute only their constant term.",
+      "nonvacuity": "OEIS FORMULA (1) defines a series coefficientwise, and generating_equation exhibits a series satisfying both Lean hypotheses.",
+      "quantifiers": "Lean takes any integer formal power series satisfying the two defining conditions. Uniqueness reduces this to the single source series.",
+      "scope_and_credit": "Hanna supplies the defining series in A373308. TrureTuring formalizes the equivalent normalized equation and its unique solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero functional equation leaves the constant coefficient unconstrained, so normalization to one is imposed explicitly.",
+      "clause": "constant-coefficient-one",
+      "conclusion": "The normalization together with the functional equation selects the OEIS series to which both conclusions apply.",
+      "definitions": "PowerSeries.constantCoeff A extracts the coefficient of degree zero. The manuscript writes the condition as A(0)=1.",
+      "dependencies": "The degree-zero coefficient comes from OEIS FORMULA (1). The frozen target uses Mathlib PowerSeries.constantCoeff.",
+      "hypotheses": "Every factor in the source product has constant coefficient one. This fixes the scale of the functional-equation solution.",
+      "nonvacuity": "The product has constant term one, and generating_equation gives constantCoeff generatingSeries = 1.",
+      "quantifiers": "The normalization is imposed on the same A throughout, before the natural coefficient-index parameter is introduced.",
+      "scope_and_credit": "Constant term one is part of the definition of Hanna’s series. The fixed TrureTuring source verifies that normalization in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The input X squared has zero constant term. At degree zero the identity is consistent with normalization to one.",
+      "clause": "squaring-functional-equation",
+      "conclusion": "The fixed generating_unique identifies each such A with generatingSeries, so the integer coefficients are those of the OEIS series.",
+      "definitions": "A.subst (PowerSeries.X ^ 2) substitutes the square of the indeterminate. The outside factor is (1 - PowerSeries.X) cubed.",
+      "dependencies": "The target uses Mathlib series multiplication and substitution. The review uses FORMULA (1)–(2) and fixed declarations at lines 35–60.",
+      "hypotheses": "OEIS FORMULA (2) follows by extracting the j=0 factor and shifting the remaining product. The target pairs it with constant term one.",
+      "nonvacuity": "The fixed generating_equation gives a normalized solution, and generating_unique shows it is the only solution to the two hypotheses.",
+      "quantifiers": "The series identity is imposed on A before proving either divisibility for every natural index parameter.",
+      "scope_and_credit": "The identity is Hanna’s FORMULA (2). TrureTuring verifies existence and uniqueness for the normalized equation in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the claim concerns a(1), which is minus three in the source example. The natural-number binder includes this case.",
+      "clause": "residue-one-divisibility",
+      "conclusion": "For every n the first conjunct says that 3 divides the coefficient of degree 3n+1, as in the third COMMENTS paragraph.",
+      "definitions": "PowerSeries.coeff (3 * n + 1) A is a(3n+1), an integer. The notation (3 : ℤ) ∣ places three on the divisor side.",
+      "dependencies": "The coefficient is Mathlib PowerSeries.coeff over ℤ. The first conjunct of the fixed hanna_conjecture covers this residue class.",
+      "hypotheses": "The conjunct uses the shared constant-term normalization and functional equation, with n ranging over all naturals.",
+      "nonvacuity": "The normalized source series exists and n=0 already gives a concrete instance. The target remains universal in n.",
+      "quantifiers": "The source quantifies over integers n at least zero. The Lean binder n : ℕ covers that full set, including zero.",
+      "scope_and_credit": "The residue-one clause is part of Hanna’s second conjecture. TrureTuring proves it together with the residue-two clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the claim is 3 divides a(2), and the source example has a(2)=0. Integer divisibility includes zero.",
+      "clause": "residue-two-divisibility",
+      "conclusion": "For every n the second conjunct says that 3 divides the coefficient of degree 3n+2. This completes the asserted conjunction.",
+      "definitions": "PowerSeries.coeff (3 * n + 2) A is a(3n+2), an integer. The frozen fragment places the divisor three on the left.",
+      "dependencies": "The second conjunct of the fixed hanna_conjecture covers this class, with coeff_mk matching the coefficient of generatingSeries to a.",
+      "hypotheses": "The common normalized functional equation supplies the series. The source requires divisibility throughout this residue class.",
+      "nonvacuity": "The hypotheses hold for the normalized source series, so the universal statement applies to its coefficients in this class.",
+      "quantifiers": "This conjunct shares the same universally quantified natural n as the first conjunct, and the source scope includes n=0.",
+      "scope_and_credit": "Hanna posed this divisibility together with residue-one divisibility. The congruence at a(3n) and the exact zeros have their own source loci.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45d68d53dd29a2b92d0597bd5cef1fe138bb4e44bd9c6c58b33c01fea84a4ffd",
+  "repository": "lean4human/L4H-20261210-113637-4288-HannaA373308CubedBinaryProductModThree",
+  "reviewer_operation": "site-review-OvrX5kU5cwmxglIfzfSmJqtY5lTMgShZsAhSAxVQbRg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the defining series, its constant term and functional equation, and both divisibilities in the third COMMENTS paragraph. The Lean target quantifies over the unique normalized solution of that equation and over all natural indices, preserving both conclusions and the n=0 case. COMMENTS separately states a residue-zero congruence and an exact-zero characterization, and EXAMPLE repeats the latter. The two other conjectures have their own source loci.",
+  "source_digest": "52ed2972bff6ceefe08d4e906f335609c52195314d34266a3753ee3f33e3a864",
+  "target_id": "proposition"
+}
