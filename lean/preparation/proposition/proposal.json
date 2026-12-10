@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(m)$ be the integer coefficients of the formal power series\n$$A(x)=\\sum_{m\\ge0}a(m)x^m=\\prod_{j\\ge0}(1-x^{2^j})^3.$$",
+      "id": "integer-formal-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is formal. For each coefficient, only finitely many factors can contribute. Equivalently, $A\\in\\mathbb{Z}[[x]]$ is uniquely specified by $A(0)=1$ and $A(x)=(1-x)^3 A(x^2)$, the normalized form of OEIS formula (2).",
+      "id": "constant-coefficient-one",
+      "lean_fragment": "PowerSeries.constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is formal. For each coefficient, only finitely many factors can contribute. Equivalently, $A\\in\\mathbb{Z}[[x]]$ is uniquely specified by $A(0)=1$ and $A(x)=(1-x)^3 A(x^2)$, the normalized form of OEIS formula (2).",
+      "id": "squaring-functional-equation",
+      "lean_fragment": "A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every integer $n\\ge0$, both $a(3n+1)$ and $a(3n+2)$ are divisible by $3$.",
+      "id": "residue-one-divisibility",
+      "lean_fragment": "∀ n : ℕ,\n      (3 : ℤ) ∣ PowerSeries.coeff (3 * n + 1) A ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that for every integer $n\\ge0$, both $a(3n+1)$ and $a(3n+2)$ are divisible by $3$.",
+      "id": "residue-two-divisibility",
+      "lean_fragment": "(3 : ℤ) ∣ PowerSeries.coeff (3 * n + 2) A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ea8cf55af5d80c6a76e2ac83fe661287609bbf6",
+  "reading": {
+    "en": {
+      "contribution": "The target captures both residue classes for every nonnegative index parameter, using the unique normalized formal series specified by the OEIS functional equation.",
+      "credit": "Paul D. Hanna posed this conjecture in OEIS A373308. The entry is dated 20 June 2024, and the fixed TrureTuring declaration supplies the formal proof.",
+      "motivation": "The cubed binary product defines an integer sequence whose reduction modulo three can be supported only at indices divisible by three if the conjecture holds.",
+      "statement": "Let $a(m)$ be the integer coefficients of the formal power series\n$$A(x)=\\sum_{m\\ge0}a(m)x^m=\\prod_{j\\ge0}(1-x^{2^j})^3.$$\nPaul D. Hanna conjectured that for every integer $n\\ge0$, both $a(3n+1)$ and $a(3n+2)$ are divisible by $3$.",
+      "title": "Hanna’s divisibility conjecture modulo 3 for OEIS A373308"
+    },
+    "zh": {
+      "contribution": "Lean 以 OEIS 函数方程和常数项规范化条件确定唯一的整数形式幂级数，并保留对每个非负整数下标参数的两个整除结论。",
+      "credit": "这条整除猜想由 Paul D. Hanna 在 OEIS A373308 中提出，条目署期为 2024 年 6 月 20 日。固定版本的 Lean 解答来自 TrureTuring。",
+      "motivation": "原条目的形式乘积给出一列整数系数。猜想断言，这些系数按模 3 化简后，只有下标为 3 的倍数的系数才可能非零。",
+      "statement": "设 $a(m)$ 为下列形式幂级数的整数系数。\n$$A(x)=\\sum_{m\\ge0}a(m)x^m=\\prod_{j\\ge0}(1-x^{2^j})^3.$$\nPaul D. Hanna 猜想，对每个非负整数 $n$，$a(3n+1)$ 和 $a(3n+2)$ 都能被 $3$ 整除。",
+      "title": "Hanna 关于 OEIS A373308 的模 3 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113637-4288-HannaA373308CubedBinaryProductModThree",
+  "review_scope": {
+    "boundary_cases": "The series starts at degree zero with constant term one. The first n is zero and gives claims at degrees one and two.",
+    "correspondence": {
+      "conclusion": "The target states a conjunction of integer divisibility claims at degrees 3n+1 and 3n+2, using the same n in both expressions.",
+      "correspondence": "The normalized equation characterizes the product series. The fixed generating_equation and generating_unique give existence and uniqueness for the Lean formulation.",
+      "definitions": "OEIS NAME and FORMULA (1) define the formal product and its integer coefficients from degree zero. Lean reads them with PowerSeries.coeff.",
+      "hypotheses": "The formal product is coefficientwise finite, has constant term one, and satisfies FORMULA (2) after splitting off its first factor.",
+      "reviewer": "site-review-OvrX5kU5cwmxglIfzfSmJqtY5lTMgShZsAhSAxVQbRg",
+      "scope": "Both conjuncts together form the second conjecture. The preceding Thue–Morse congruence and following exact-zero characterization have separate targets.",
+      "source_statement": "OEIS A373308, COMMENTS third paragraph, conjectures that both a(3n+1) and a(3n+2) are divisible by three for all n ≥ 0."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its correspondence uses OEIS NAME, OFFSET and FORMULA (1)–(2). The proof submission references fixed TrureTuring declarations.",
+    "domains": "The coefficient ring is ℤ, the index types are ℕ, and X is the formal indeterminate in the power series ring over ℤ.",
+    "nonvacuity": "The source product exists coefficientwise. In Lean the fixed generatingSeries satisfies both assumptions by generating_equation.",
+    "preparer": "site-publication-4ea8cf55af5d80c6a76e2ac83fe661287609bbf6",
+    "reviewer": "site-review-OvrX5kU5cwmxglIfzfSmJqtY5lTMgShZsAhSAxVQbRg",
+    "source_sha256": "52ed2972bff6ceefe08d4e906f335609c52195314d34266a3753ee3f33e3a864",
+    "target_digest": "ac4fbc3d0ec8abe17620da6b78ca85418fdaaf911544bc01de70d63f965a1ef7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A373308, COMMENTS, second conjecture (third paragraph). “Conjecture: a(3*n+1) and a(3*n+2) are divisible by 3 for n >= 0.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the conjecture recorded in OEIS A373308. At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, hanna_conjecture proves both divisibilities for every nonnegative index parameter. The companion theorems generating_equation and generating_unique identify the series with the unique normalized solution of OEIS FORMULA (2).",
+    "revision": "4ea8cf55af5d80c6a76e2ac83fe661287609bbf6",
+    "sha256": "52ed2972bff6ceefe08d4e906f335609c52195314d34266a3753ee3f33e3a864"
+  },
+  "source_digest": "52ed2972bff6ceefe08d4e906f335609c52195314d34266a3753ee3f33e3a864",
+  "sources": {
+    "README.md": {
+      "sha256": "52ed2972bff6ceefe08d4e906f335609c52195314d34266a3753ee3f33e3a864"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 1 →\n    A = (1 - PowerSeries.X) ^ 3 * A.subst (PowerSeries.X ^ 2) →\n    ∀ n : ℕ,\n      (3 : ℤ) ∣ PowerSeries.coeff (3 * n + 1) A ∧\n      (3 : ℤ) ∣ PowerSeries.coeff (3 * n + 2) A\n",
+    "state": "preparing",
+    "target_digest": "ac4fbc3d0ec8abe17620da6b78ca85418fdaaf911544bc01de70d63f965a1ef7"
+  },
+  "target_id": "proposition"
+}
